@@ -1,0 +1,61 @@
+#ifndef PHILOSOPHERS_H
+#define PHILOSOPHERS_H
+
+#include <stdlib.h>
+#include <stdio.h>
+#include <unistd.h>
+#include <pthread.h>
+#include <time.h>
+#include <unistd.h>
+#include <errno.h>
+#include <limits.h>
+#include <sys/wait.h>
+#include <sys/types.h>
+#include <sys/time.h>
+
+typedef struct s_data	t_data;
+
+typedef struct s_forks
+{
+	int				fork_id;
+	pthread_mutex_t	mutex_fork;
+}	t_forks;
+
+typedef struct s_philos
+{
+	pthread_t	thread;
+	int			id;
+	long		meals;
+	size_t		date_to_dead;
+	t_forks		*left_fork;
+	t_forks		*right_fork;
+	t_data		*data;
+}	t_philos;
+
+typedef struct s_data
+{
+	long			num_philo;
+	long			t_to_eat;
+	long			t_to_sleep;
+	long			t_to_die;
+	long			max_meals;
+	long			start_time;
+	pthread_mutex_t	locked;
+	pthread_mutex_t	unlocked;
+	t_philos		*philos;
+	t_forks			*forks;
+}	t_data;
+
+
+int		ft_atoi(const char *str);
+void	ft_putstr_fd(char *s, int fd);
+size_t	get_time();
+
+
+int		parse_input(t_data *program, char **av);
+int		check_if_num(char **av);
+
+int		initialized_data(t_data *data);
+void	philos(t_data *data);
+
+#endif

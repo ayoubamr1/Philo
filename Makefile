@@ -1,0 +1,33 @@
+NAME = philo
+
+SRC = main.c \
+	  parse.c \
+	  philos.c \
+	  utils.c \
+	  init_data.c \
+	  
+OBJS = ${SRC:.c=.o}
+
+CFLAGS = #-Wall -Wextra -Werror -g3 -fsanitize=address
+
+CC = cc #-g3 -fsanitize=address
+
+HEADER = philo.h
+
+all : $(NAME)
+
+$(NAME) : $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+
+%.o : %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean :
+		rm -f $(OBJS)
+
+fclean : clean
+		rm -f $(NAME)
+
+re : fclean all
+
+.PHONY : clean
