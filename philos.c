@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/04 18:27:07 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/06 18:33:47 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,14 @@
 
 void	*routine(void	*arg)
 {
-	t_philos	*philos;
+	t_philos	*philo;
 	
-	philos = (t_philos *)arg;
+	philo = (t_philos *)arg;
+	if (philo->data->num_philo % 2 != 0)
+		sleep(philo->data->t_to_eat);
 	while (1)
 	{
-		if (get_time() > philos->date_to_dead)
-		{
-			printf("philo %d is dead \n", philos->id);
-			break ;
-		}
-		printf("philo %d is thinking \n", philos->id);
-		usleep(500 * 1000);
-		
-		printf("philo %d is eating \n", philos->id);
-		philos->date_to_dead = get_time() + philos->data->t_to_die;
-		usleep(philos->data->t_to_eat * 1000);
-
-		printf("philo %d is sleeping \n", philos->id);
-		usleep(philos->data->t_to_sleep * 1000);
+		is_eating(philo);
 	}
 	return (NULL);
 }
@@ -59,9 +48,6 @@ void	philos(t_data *data)
 	}
 	i = 0;
 	while (i < data->num_philo)
-	{
-		if(pthread_join(data->philos[i].thread, NULL))
+		if(pthread_join(data->philos[i++].thread, NULL))
 			return ;
-		i++;
-	}
 }

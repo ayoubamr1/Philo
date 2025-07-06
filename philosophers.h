@@ -13,6 +13,12 @@
 #include <sys/types.h>
 #include <sys/time.h>
 
+# define EATING "is eating"
+# define SLEEPING "is sleeping"
+# define THINKING "is thinking"
+# define PICK_UP  "has taking a fork"
+# define PUT_DOWN "has releas the fork"
+
 typedef struct s_data	t_data;
 
 typedef struct s_forks
@@ -41,7 +47,7 @@ typedef struct s_data
 	long			max_meals;
 	long			start_time;
 	pthread_mutex_t	locked;
-	pthread_mutex_t	unlocked;
+	pthread_mutex_t	write;
 	t_philos		*philos;
 	t_forks			*forks;
 }	t_data;
@@ -50,6 +56,7 @@ typedef struct s_data
 int		ft_atoi(const char *str);
 void	ft_putstr_fd(char *s, int fd);
 size_t	get_time();
+int		ft_strcmp(const char *s1, const char *s2);
 
 
 int		parse_input(t_data *program, char **av);
@@ -57,5 +64,9 @@ int		check_if_num(char **av);
 
 int		initialized_data(t_data *data);
 void	philos(t_data *data);
+void	is_eating(t_philos *philo);
+void	ft_forks(t_philos *philo, char *state);
+void	print_actions(t_philos *philo, int id_philo, char *action);
+
 
 #endif

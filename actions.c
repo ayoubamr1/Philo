@@ -1,0 +1,57 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   actions.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/05 18:16:40 by ayameur           #+#    #+#             */
+/*   Updated: 2025/07/06 19:26:20 by ayameur          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "philosophers.h"
+
+void	is_eating(t_philos *philo)
+{
+	ft_forks(philo, PICK_UP);
+	pthread_mutex_lock(&philo->data->locked);
+	philo->date_to_dead = get_time() + philo->data->t_to_die;
+	philo->meals++;
+	pthread_mutex_unlock(&philo->data->locked);
+	print_actions(philo, philo->id, EATING);
+	usleep(philo->data->t_to_eat);
+	ft_forks(philo, PUT_DOWN);
+}
+
+void	print_actions(t_philos *philo, int id_philo, char *action)
+{
+	pthread_mutex_lock(&philo->data->write);
+	printf("%ld\t %d %s", get_time() - philo->data->start_time, philo->id, action);
+	pthread_mutex_unlock(&philo->data->write);
+}
+
+void	ft_forks(t_philos *philo, char *state)
+{
+	if (!ft_strcmp(state ,PICK_UP))
+	{	
+		if (philo->data->num_philo == 1)
+		{
+			pthread_mutex_lock(&philo->left_fork->mutex_fork);
+			print_actions(philo, philo->id, PICK_UP);
+			usleep(philo->data->t_to_die);
+		}
+		else
+		{
+			pthread_mutex_lock(&philo->left_fork->mutex_fork);
+			print_actions(philo, philo->id, PICK_UP);
+			pthread_mutex_lock(&philo->right_fork->mutex_fork);
+			print_actions(philo, philo->id, PICK_UP);
+		}
+	}
+	else if (!ft_strcmp(state, PUT_DOWN))
+	{
+		pthread_mutex_unlock(&philo->left_fork->mutex_fork);
+		pthread_mutex_unlock(&philo->right_fork->mutex_fork);
+	}
+}

@@ -1,4 +1,4 @@
-#include "philo.h"
+#include "philosophers.h"
 
 int thread = 0;
 pthread_mutex_t mutex;

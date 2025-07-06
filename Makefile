@@ -5,12 +5,13 @@ SRC = main.c \
 	  philos.c \
 	  utils.c \
 	  init_data.c \
+	  actions.c \
 	  
 OBJS = ${SRC:.c=.o}
 
 CFLAGS = #-Wall -Wextra -Werror -g3 -fsanitize=address
 
-CC = cc #-g3 -fsanitize=address
+CC = cc -g3 -fsanitize=address
 
 HEADER = philo.h
 
