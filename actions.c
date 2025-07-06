@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 18:16:40 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/06 19:26:20 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/06 20:49:28 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	is_eating(t_philos *philo)
 void	print_actions(t_philos *philo, int id_philo, char *action)
 {
 	pthread_mutex_lock(&philo->data->write);
-	printf("%ld\t %d %s", get_time() - philo->data->start_time, philo->id, action);
+	printf("%ld\t %d %s\n", get_time() - philo->data->start_time, philo->id, action);
 	pthread_mutex_unlock(&philo->data->write);
 }
 
