@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 18:16:40 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/06 20:49:28 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/09 13:11:20 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 void	is_eating(t_philos *philo)
 {
+	// printf("Monitor: Philosopher %d — time: %ld, date_to_dead: %ld\n",
+    //     philo->id, get_time(), philo->date_to_dead);
 	ft_forks(philo, PICK_UP);
 	pthread_mutex_lock(&philo->data->locked);
 	philo->date_to_dead = get_time() + philo->data->t_to_die;
 	philo->meals++;
 	pthread_mutex_unlock(&philo->data->locked);
 	print_actions(philo, philo->id, EATING);
-	usleep(philo->data->t_to_eat);
+	ft_usleep(philo->data->t_to_eat);
 	ft_forks(philo, PUT_DOWN);
 }
 
@@ -39,13 +41,13 @@ void	ft_forks(t_philos *philo, char *state)
 		{
 			pthread_mutex_lock(&philo->left_fork->mutex_fork);
 			print_actions(philo, philo->id, PICK_UP);
-			usleep(philo->data->t_to_die);
+			ft_usleep(philo->data->t_to_die);
 		}
 		else
 		{
-			pthread_mutex_lock(&philo->left_fork->mutex_fork);
-			print_actions(philo, philo->id, PICK_UP);
 			pthread_mutex_lock(&philo->right_fork->mutex_fork);
+			print_actions(philo, philo->id, PICK_UP);
+			pthread_mutex_lock(&philo->left_fork->mutex_fork);
 			print_actions(philo, philo->id, PICK_UP);
 		}
 	}

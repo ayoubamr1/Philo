@@ -1,24 +1,66 @@
-#include "../philosophers.h"
+// #include "../philosophers.h"
 
-int thread = 0;
-pthread_mutex_t mutex;
-void*	fun()
+// int thread = 0;
+// pthread_mutex_t mutex;
+// void*	fun()
+// {
+// 	int value = (rand() % 6) + 1;
+// 	int	*result = malloc(sizeof(int));
+// 	*result = value;
+// 	printf("adress of result in function : %p\n", result);
+// 	return (void*) result;
+// }
+// int main ()
+// {
+// 	int	*res;
+// 	srand(time(NULL));
+// 	pthread_t th;
+// 	if (pthread_create(&th, NULL, &fun, NULL) != 0)
+// 		return (1);
+// 	if (pthread_join(th, (void**) &res) != 0)
+// 		return (2);
+// 	printf("adress of result in main : %p\n", res);
+// 	printf("result : %d\n", *res); 
+// }
+
+#include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#define MAX_THREADS 50
+
+pthread_t thread_id[MAX_THREADS];    
+
+void * PrintHello(void * data)
 {
-	int value = (rand() % 6) + 1;
-	int	*result = malloc(sizeof(int));
-	*result = value;
-	printf("adress of result in function : %p\n", result);
-	return (void*) result;
+    printf("Hello from thread %u - I was created in iteration %d !\n", (int)pthread_self(), (int)data);
+    pthread_exit(NULL);
 }
-int main ()
+
+int main(int argc, char * argv[])
 {
-	int	*res;
-	srand(time(NULL));
-	pthread_t th;
-	if (pthread_create(&th, NULL, &fun, NULL) != 0)
-		return (1);
-	if (pthread_join(th, (void**) &res) != 0)
-		return (2);
-	printf("adress of result in main : %p\n", res);
-	printf("result : %d\n", *res); 
+    int rc, i, n;
+
+    if(argc < 2) 
+    {
+        printf("Please add the number of threads to the command line\n");
+        exit(1); 
+    }
+    n = atoi(argv[1]);
+    if(n > MAX_THREADS) n = MAX_THREADS;
+
+    for(i = 0; i < n; i++)
+    {
+        rc = pthread_create(&thread_id[i], NULL, PrintHello, (void*)i);
+        if(rc)
+        {
+             printf("\n ERROR: return code from pthread_create is %d \n", rc);
+             exit(1);
+        }
+        printf("\n I am thread %u. Created new thread (%u) in iteration %d ...\n", 
+                (int)pthread_self(), (int)thread_id[i], i);
+        if(i % 5 == 0) sleep(1);
+    }
+    pthread_exit(NULL);
 }

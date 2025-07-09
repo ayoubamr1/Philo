@@ -11,8 +11,8 @@ OBJS = ${SRC:.c=.o}
 
 CFLAGS = #-Wall -Wextra -Werror -g3 -fsanitize=address
 
-CC = cc -g3 -fsanitize=address
-
+CC = cc #-g -pthread
+#-g3 -fsanitize=thread
 HEADER = philo.h
 
 all : $(NAME)
