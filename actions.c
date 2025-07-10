@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 18:16:40 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/09 13:11:20 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/10 17:47:56 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,9 @@ void	is_eating(t_philos *philo)
 	ft_forks(philo, PICK_UP);
 	pthread_mutex_lock(&philo->data->locked);
 	philo->date_to_dead = get_time() + philo->data->t_to_die;
+	printf("date of dead updated = %ld\n", philo->date_to_dead);
 	philo->meals++;
+	printf("meals updated = %ld\n", philo->meals);
 	pthread_mutex_unlock(&philo->data->locked);
 	print_actions(philo, philo->id, EATING);
 	ft_usleep(philo->data->t_to_eat);

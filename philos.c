@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/09 15:51:05 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/10 20:31:13 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	*routine(void	*arg)
 {
 	t_philos	*philo;
-	
 	
 	philo = (t_philos *)arg;
 	if (philo->id % 2 != 0)
@@ -40,6 +39,7 @@ void	*routine(void	*arg)
 		pthread_mutex_unlock(&philo->data->locked);
 		print_actions(philo, philo->id, SLEEPING);
 		ft_usleep(philo->data->t_to_sleep);
+		print_actions(philo, philo->id, THINKING);
 	}
 	return (NULL);
 }
@@ -88,8 +88,13 @@ void	philos(t_data *data)
 	i = 0;
 	gettimeofday(&time, NULL);
 	data->start_time = (time.tv_sec * 1000) + (time.tv_usec / 1000);
+	printf("start time = %ld\n", data->start_time);
 	while (i < data->num_philo)
-		data->philos[i++].date_to_dead = data->start_time + data->t_to_die;
+	{	
+		data->philos[i].date_to_dead = data->start_time + data->t_to_die;
+		printf("date to deat %d is %ld\n", data->philos[i].id, data->philos->date_to_dead);
+		i++;
+	}
 	if (pthread_create(&data->monitoring, NULL, monitor, data))
 		return ;
 	i = 0;
