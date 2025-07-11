@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/05 18:16:40 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/11 12:56:48 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/11 19:51:26 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,10 +47,29 @@ void	ft_forks(t_philos *philo, char *state)
 		}
 		else
 		{
-			pthread_mutex_lock(&philo->right_fork->mutex_fork);
-			print_actions(philo, philo->id, PICK_UP);
-			pthread_mutex_lock(&philo->left_fork->mutex_fork);
-			print_actions(philo, philo->id, PICK_UP);
+			// pthread_mutex_t *first_fork, *second_fork;
+			
+			// // If you have fork IDs, use them; otherwise use the philosopher's ID
+			// if (philo->id % 2 == 0)
+			// {
+			// 	// Even philosophers: left fork first
+			// 	first_fork = &philo->left_fork->mutex_fork;
+			// 	second_fork = &philo->right_fork->mutex_fork;
+			// }
+			if (philo->id == philo->data->num_philo)
+			{
+				pthread_mutex_lock(&philo->left_fork->mutex_fork);
+				print_actions(philo, philo->id, PICK_UP);
+				pthread_mutex_lock(&philo->right_fork->mutex_fork);
+				print_actions(philo, philo->id, PICK_UP);
+			}
+			else
+			{	
+				pthread_mutex_lock(&philo->right_fork->mutex_fork);
+				print_actions(philo, philo->id, PICK_UP);
+				pthread_mutex_lock(&philo->left_fork->mutex_fork);
+				print_actions(philo, philo->id, PICK_UP);
+			}
 		}
 	}
 	else if (!ft_strcmp(state, PUT_DOWN))

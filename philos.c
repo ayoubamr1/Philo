@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/11 12:59:29 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/11 17:59:58 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ void	*monitor(void *arg)
 		if (i == data->num_philo - 1)
 			i = -1;
 	}
+	return (NULL);
 }
 
 void	philos(t_data *data)

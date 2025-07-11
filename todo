@@ -1,2 +1,6 @@
 recheck te test of thread in folder test for understand well
 the concept of threads
+
+
+
+./philo 120 60 60 600000000
