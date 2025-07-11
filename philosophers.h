@@ -61,8 +61,6 @@ int		ft_atoi(const char *str);
 void	ft_putstr_fd(char *s, int fd);
 size_t	get_time();
 int		ft_usleep(size_t time);
-// int		ft_usleep(t_data *data, size_t time);
-// size_t	get_time(t_data *data);
 int		ft_strcmp(const char *s1, const char *s2);
 
 

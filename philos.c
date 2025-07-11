@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/10 20:31:13 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/11 12:59:29 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,11 +72,8 @@ void	*monitor(void *arg)
 			return (NULL);
 		}
 		pthread_mutex_unlock(&data->locked);
-		// if (i == data->num_philo)
-		// 	i = 0;
 		if (i == data->num_philo - 1)
 			i = -1;
-		// i++;
 	}
 }
 
@@ -88,11 +85,11 @@ void	philos(t_data *data)
 	i = 0;
 	gettimeofday(&time, NULL);
 	data->start_time = (time.tv_sec * 1000) + (time.tv_usec / 1000);
-	printf("start time = %ld\n", data->start_time);
+	// printf("start time = %ld\n", data->start_time);
 	while (i < data->num_philo)
 	{	
 		data->philos[i].date_to_dead = data->start_time + data->t_to_die;
-		printf("date to deat %d is %ld\n", data->philos[i].id, data->philos->date_to_dead);
+		// printf("date to deat %d is %ld\n", data->philos[i].id, data->philos->date_to_dead);
 		i++;
 	}
 	if (pthread_create(&data->monitoring, NULL, monitor, data))

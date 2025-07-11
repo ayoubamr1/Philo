@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 11:49:51 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/10 17:47:24 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/11 14:12:05 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ int	ft_usleep(size_t time)
 
 	start = get_time();
 	while ((get_time() - start) < time)
-		usleep(100);
+		usleep(500);
 	return (0);
 }
 // int main ()
