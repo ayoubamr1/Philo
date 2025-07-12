@@ -47,7 +47,7 @@ typedef struct s_data
 	long			t_to_die;
 	long			max_meals;
 	long			start_time;
-	long			philo_stufed;
+	long			philos_fulled;
 	int				simulation_ended;
 	pthread_t		monitoring;
 	pthread_mutex_t	locked;
@@ -60,7 +60,7 @@ typedef struct s_data
 int		ft_atoi(const char *str);
 void	ft_putstr_fd(char *s, int fd);
 size_t	get_time();
-int		ft_usleep(size_t time);
+int		ft_usleep(t_philos *philo , size_t time);
 int		ft_strcmp(const char *s1, const char *s2);
 
 

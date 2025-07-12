@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/11 17:59:58 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/12 19:29:56 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	*routine(void	*arg)
 	
 	philo = (t_philos *)arg;
 	if (philo->id % 2 != 0)
-		ft_usleep(philo->data->t_to_eat);
+		ft_usleep(philo, philo->data->t_to_eat);
 	while (1)
 	{
 		pthread_mutex_lock(&philo->data->locked);
@@ -32,13 +32,13 @@ void	*routine(void	*arg)
 		pthread_mutex_lock(&philo->data->locked);
 		if (philo->data->max_meals == philo->meals)
 		{
-			philo->data->philo_stufed++;
+			philo->data->philos_fulled++;
 			pthread_mutex_unlock(&philo->data->locked);
 			break ;
 		}
 		pthread_mutex_unlock(&philo->data->locked);
 		print_actions(philo, philo->id, SLEEPING);
-		ft_usleep(philo->data->t_to_sleep);
+		ft_usleep(philo, philo->data->t_to_sleep);
 		print_actions(philo, philo->id, THINKING);
 	}
 	return (NULL);
@@ -65,7 +65,7 @@ void	*monitor(void *arg)
 			pthread_mutex_unlock(&data->locked);
 			return (NULL);
 		}
-		if (data->philo_stufed == data->num_philo)
+		if (data->philos_fulled == data->num_philo)
 		{
 			data->simulation_ended = 1;
 			pthread_mutex_unlock(&data->locked);
