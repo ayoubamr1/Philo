@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 12:17:25 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/11 17:27:30 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/14 16:53:41 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,6 +42,7 @@ int	parse_input(t_data *program, char **av)
 		program->max_meals = ft_atoi(av[5]);
 	program->start_time = 0;
 	program->simulation_ended = 0;
+	program->philos_fulled = 0;
 	// printf("num philo %ld\n", program->num_philo);
 	// printf("time to die %ld\n", program->t_to_die);
 	// printf("time to eat %ld\n", program->t_to_eat);

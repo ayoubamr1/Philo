@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/16 19:54:39 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/04 18:52:45 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/13 17:03:31 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,5 @@ int main(int ac, char **av)
 		return (ft_putstr_fd("invalid input\n", 2), 1);
 	initialized_data(&data);
 	philos(&data);
+	return (0);
 }
