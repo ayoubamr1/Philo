@@ -73,5 +73,9 @@ void	is_eating(t_philos *philo);
 void	ft_forks(t_philos *philo, char *state);
 void	print_actions(t_philos *philo, int id_philo, char *action);
 
+int		simulation_ended(t_philos *philo);
+void	clean(t_data *data);
+void	cleanup_mutex(t_data *data, int until);
+
 
 #endif

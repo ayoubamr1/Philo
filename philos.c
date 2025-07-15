@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/14 16:56:09 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/15 12:57:07 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,11 @@ void	*routine(void	*arg)
 		ft_usleep(philo, philo->data->t_to_eat);
 	while (1)
 	{
-		pthread_mutex_lock(&philo->data->locked);
-		if (philo->data->simulation_ended)
-		{
-			pthread_mutex_unlock(&philo->data->locked);
+		if (simulation_ended(philo))
 			break ;
-		}
-		pthread_mutex_unlock(&philo->data->locked);
 		is_eating(philo);
 		pthread_mutex_lock(&philo->data->locked);
-		if (philo->data->max_meals == philo->meals) //  7 == 7
+		if (philo->data->max_meals == philo->meals)
 		{
 			philo->data->philos_fulled++;
 			pthread_mutex_unlock(&philo->data->locked);
@@ -48,30 +43,23 @@ void	*monitor(void *arg)
 {
 	t_data	*data;
 	int		i;
+	size_t	timenow;
 
 	data = (t_data *)arg;
 	i = -1;
 	while (++i < data->num_philo)
 	{
-		// pthread_mutex_lock(&data->write);
-		// printf("philo [%d] => now time: %lu => dead time: %lu | result = %lu\n", 
-		// 		data->philos[i].id, get_time(), data->philos[i].date_to_dead, get_time() - data->philos[i].date_to_dead);
-		// pthread_mutex_unlock(&data->write);
 		pthread_mutex_lock(&data->locked);
-		if (get_time() >= data->philos[i].date_to_dead)
+		timenow = get_time();
+		if (timenow >= data->philos[i].date_to_dead)
 		{
-			data->simulation_ended = 1;
-			printf("%ld\t %d %s\n", get_time() - data->start_time, data->philos[i].id, DEAD);
-			// print_actions(data->philos, data->philos[i].id, DEAD);
-			pthread_mutex_unlock(&data->locked);
-			return (NULL);
-			// break;
+			printf("%ld\t %d %s\n", timenow - data->start_time, data->philos[i].id, DEAD);
+			return(data->simulation_ended = 1, pthread_mutex_unlock(&data->locked), NULL);
 		}
 		if (data->philos_fulled == data->num_philo)
 		{
 			data->simulation_ended = 1;
-			pthread_mutex_unlock(&data->locked);
-			return (NULL);
+			return (pthread_mutex_unlock(&data->locked), NULL);
 		}
 		pthread_mutex_unlock(&data->locked);
 		if (i == data->num_philo - 1)
@@ -98,10 +86,12 @@ void	philos(t_data *data)
 		if (pthread_create(&data->philos[i].thread, NULL, routine, &data->philos[i]))
 			return ;
 	i = -1;
-	while (++i < data->num_philo)
+	while (++i < data->num_philo) {
 		if (pthread_join(data->philos[i].thread, NULL))
 			return ;
-	// printf("%ld\n" , data->philos_fulled);
+		// printf("philo %d thread joined\n", i + 1);
+	}
 	if (pthread_join(data->monitoring, NULL))
 		return ;
+	// printf("monitoring thread joined\n");
 }
