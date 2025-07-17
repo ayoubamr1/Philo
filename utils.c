@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 11:49:51 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/15 12:57:29 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/17 11:34:55 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int	ft_atoi(const char *str)
 void	ft_putstr_fd(char *s, int fd)
 {
 	int	i;
-	
+
 	i = 0;
 	while (s[i])
 	{
@@ -63,14 +63,11 @@ int	ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)*s1 - (unsigned char)*s2);
 }
 
-size_t	get_time()
+size_t	get_time(void)
 {
-	struct timeval time;
-	// long	current_time;
-	
+	struct timeval	time;
+
 	gettimeofday(&time, NULL);
-	// current_time =  (time.tv_sec * 1000) + (time.tv_usec / 1000);
-	// return (current_time - philo->data->start_time);
 	return ((time.tv_sec * 1000) + (time.tv_usec / 1000));
 }
 
@@ -84,27 +81,4 @@ int	ft_usleep(t_philos *philo, size_t time)
 		usleep(100);
 	}
 	return (0);
-}
-
-void	clean(t_data *data)
-{
-	int	i;
-
-	i = 0;
-	while (i < data->num_philo)
-		pthread_mutex_destroy(&data->forks[i++].mutex_fork);
-	pthread_mutex_destroy(&data->locked);
-	pthread_mutex_destroy(&data->write);
-	free(data->forks);
-	free(data->philos);
-}
-
-void	cleanup_mutex(t_data *data, int until)
-{
-	int	i;
-
-	i = 0;
-	while (i < until)
-		pthread_mutex_destroy(&data->forks[i++].mutex_fork);
-	ft_putstr_fd("mutex init failled \n", 2);
 }

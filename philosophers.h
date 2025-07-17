@@ -1,17 +1,24 @@
-#ifndef PHILOSOPHERS_H
-#define PHILOSOPHERS_H
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   philosophers.h                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/17 09:51:55 by ayameur           #+#    #+#             */
+/*   Updated: 2025/07/17 09:54:16 by ayameur          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-#include <stdlib.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <pthread.h>
-#include <time.h>
-#include <unistd.h>
-#include <errno.h>
-#include <limits.h>
-#include <sys/wait.h>
-#include <sys/types.h>
-#include <sys/time.h>
+#ifndef PHILOSOPHERS_H
+# define PHILOSOPHERS_H
+
+# include <stdlib.h>
+# include <stdio.h>
+# include <unistd.h>
+# include <pthread.h>
+# include <limits.h>
+# include <sys/time.h>
 
 # define EATING "is eating"
 # define SLEEPING "is sleeping"
@@ -56,13 +63,11 @@ typedef struct s_data
 	t_forks			*forks;
 }	t_data;
 
-
 int		ft_atoi(const char *str);
 void	ft_putstr_fd(char *s, int fd);
-size_t	get_time();
-int		ft_usleep(t_philos *philo , size_t time);
+size_t	get_time(void);
+int		ft_usleep(t_philos *philo, size_t time);
 int		ft_strcmp(const char *s1, const char *s2);
-
 
 int		parse_input(t_data *program, char **av);
 int		check_if_num(char **av);
@@ -76,6 +81,5 @@ void	print_actions(t_philos *philo, int id_philo, char *action);
 int		simulation_ended(t_philos *philo);
 void	clean(t_data *data);
 void	cleanup_mutex(t_data *data, int until);
-
 
 #endif

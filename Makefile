@@ -9,7 +9,7 @@ SRC = main.c \
 	  
 OBJS = ${SRC:.c=.o}
 
-CFLAGS =  -g3 -fsanitize=thread #-Wall -Wextra -Werror 
+CFLAGS =  -g3 -fsanitize=thread -Wall -Wextra -Werror 
 #-g3 -fsanitize=address
 CC = cc #-g -pthread
 #-g3 -fsanitize=thread

@@ -17,6 +17,7 @@ void	*routine()
 		pthread_mutex_unlock(&mutex);
 		i++;
 	}
+	return (NULL);
 }
 
 int main()

@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/04 14:52:24 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/15 12:57:07 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/17 11:25:49 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	*routine(void	*arg)
 {
 	t_philos	*philo;
-	
+
 	philo = (t_philos *)arg;
 	if (philo->id % 2 != 0)
 		ft_usleep(philo, philo->data->t_to_eat);
@@ -39,6 +39,19 @@ void	*routine(void	*arg)
 	return (NULL);
 }
 
+int	check_death(t_data *data, int i, size_t timenow)
+{
+	if (timenow >= data->philos[i].date_to_dead)
+	{
+		data->simulation_ended = 1;
+		printf("%ld\t %d %s\n", timenow - data->start_time,
+			data->philos[i].id, DEAD);
+		pthread_mutex_unlock(&data->locked);
+		return (1);
+	}
+	return (0);
+}
+
 void	*monitor(void *arg)
 {
 	t_data	*data;
@@ -51,11 +64,8 @@ void	*monitor(void *arg)
 	{
 		pthread_mutex_lock(&data->locked);
 		timenow = get_time();
-		if (timenow >= data->philos[i].date_to_dead)
-		{
-			printf("%ld\t %d %s\n", timenow - data->start_time, data->philos[i].id, DEAD);
-			return(data->simulation_ended = 1, pthread_mutex_unlock(&data->locked), NULL);
-		}
+		if (check_death(data, i, timenow))
+			return (NULL);
 		if (data->philos_fulled == data->num_philo)
 		{
 			data->simulation_ended = 1;
@@ -70,12 +80,11 @@ void	*monitor(void *arg)
 
 void	philos(t_data *data)
 {
-	int	i;
-	struct timeval time;
-	
+	int				i;
+	struct timeval	time;
+
 	gettimeofday(&time, NULL);
 	data->start_time = (time.tv_sec * 1000) + (time.tv_usec / 1000);
-	// printf("start time = %ld\n", data->start_time);
 	i = -1;
 	while (++i < data->num_philo)
 		data->philos[i].date_to_dead = data->start_time + data->t_to_die;
@@ -83,15 +92,15 @@ void	philos(t_data *data)
 		return ;
 	i = -1;
 	while (++i < data->num_philo)
-		if (pthread_create(&data->philos[i].thread, NULL, routine, &data->philos[i]))
+		if (pthread_create(&data->philos[i].thread,
+				NULL, routine, &data->philos[i]))
 			return ;
 	i = -1;
-	while (++i < data->num_philo) {
+	while (++i < data->num_philo)
+	{
 		if (pthread_join(data->philos[i].thread, NULL))
 			return ;
-		// printf("philo %d thread joined\n", i + 1);
 	}
 	if (pthread_join(data->monitoring, NULL))
 		return ;
-	// printf("monitoring thread joined\n");
 }

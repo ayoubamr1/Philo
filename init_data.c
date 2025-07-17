@@ -6,7 +6,7 @@
 /*   By: ayameur <ayameur@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/29 13:41:40 by ayameur           #+#    #+#             */
-/*   Updated: 2025/07/15 12:18:42 by ayameur          ###   ########.fr       */
+/*   Updated: 2025/07/17 11:34:16 by ayameur          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,37 @@ int	initialized_data(t_data *data)
 		return (ft_putstr_fd("malloc failled\n", 2), 1);
 	data->forks = malloc(sizeof(t_forks) * data->num_philo);
 	if (!data->forks)
-		return (ft_putstr_fd("malloc failled\n", 2),free(data->philos), 1);
+		return (ft_putstr_fd("malloc failled\n", 2), free(data->philos), 1);
 	initialized_thread(data);
 	if (pthread_mutex_init(&data->locked, NULL))
 		return (free(data->philos), free(data->forks),
-				cleanup_mutex(data, data->num_philo), 1);
+			cleanup_mutex(data, data->num_philo), 1);
 	if (pthread_mutex_init(&data->write, NULL))
-		return (free(data->philos), free(data->forks), pthread_mutex_destroy(&data->locked),
-				cleanup_mutex(data, data->num_philo), 1);
+		return (free(data->philos), free(data->forks),
+			pthread_mutex_destroy(&data->locked),
+			cleanup_mutex(data, data->num_philo), 1);
 	return (0);
+}
+
+void	clean(t_data *data)
+{
+	int	i;
+
+	i = 0;
+	while (i < data->num_philo)
+		pthread_mutex_destroy(&data->forks[i++].mutex_fork);
+	pthread_mutex_destroy(&data->locked);
+	pthread_mutex_destroy(&data->write);
+	free(data->forks);
+	free(data->philos);
+}
+
+void	cleanup_mutex(t_data *data, int until)
+{
+	int	i;
+
+	i = 0;
+	while (i < until)
+		pthread_mutex_destroy(&data->forks[i++].mutex_fork);
+	ft_putstr_fd("mutex init failled \n", 2);
 }
